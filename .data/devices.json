@@ -1,0 +1,22 @@
+[
+  {
+    "id": "1f6d2914-eb06-4ab5-9399-152158262101",
+    "label": "Chrome on Windows",
+    "approvedAt": "2026-12-08T14:41:05.610Z",
+    "revoked": false
+  },
+  {
+    "id": "f0178a35-87ba-4a7a-9c4d-1b3e217d1561",
+    "label": "Chrome on Windows",
+    "approvedAt": "2026-12-08T14:40:37.772Z",
+    "revoked": true,
+    "revokedAt": "2026-12-08T14:43:00.342Z"
+  },
+  {
+    "id": "e05e8a46-a72c-4551-9455-06735472c68c",
+    "label": "Chrome on Windows",
+    "approvedAt": "2026-12-08T14:40:05.382Z",
+    "revoked": true,
+    "revokedAt": "2026-12-08T14:43:01.940Z"
+  }
+]
