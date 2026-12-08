@@ -334,6 +334,7 @@ export default function Home() {
     const id = setInterval(() => setNowTick(Date.now()), 1000);
     return () => clearInterval(id);
   }, []);
+
   const formatCountdown = (hours: number) => {
     if (!auditedAt || !nowTick) return `in ${hours}h`;
     const rem = Math.max(0, auditedAt + hours * 3600_000 - nowTick);
