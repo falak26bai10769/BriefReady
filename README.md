@@ -93,7 +93,6 @@ DEVICE_SECRET=replace_with_a_random_32_char_secret_string
 APPROVAL_CODE=SOLOSTACK2026
 DEMO_MODE=1
 # Optional: omit to run the built-in deterministic rule engine + Tesseract OCR + Web Speech mic
-GEMINI_API_KEY=
 ```
 
 Start the development server:
