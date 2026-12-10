@@ -17,7 +17,9 @@ import {
   type SavedAudit,
 } from "@/lib/secureHistory";
 import type { DeviceRecord } from "@/lib/registry";
-
+import ReplyResync from "@/components/ReplyResync";
+import MediaIngest from "@/components/MediaIngest";
+import ProposalSignoff from "@/components/ProposalSignoff";
 const PRESETS = ["WhatsApp Client", "LinkedIn B2B", "Hiring / Contractor"] as const;
 const TONES = ["Warm & Friendly", "Direct & Concise", "Formal Agency"] as const;
 const TABS = ["Audit", "Brief", "Questions", "Handoff"] as const;
@@ -848,7 +850,14 @@ export default function Home() {
                     </button>
                   ))}
                 </div>
-
+                <MediaIngest
+                  disabled={!trusted}
+                  onExtracted={(extracted, meta) => {
+                    setText(extracted);
+                    sfx("ok");
+                    flash(`Loaded ${meta.kind}: ${meta.fileName}`);
+                  }}
+                />
                 <textarea
                   value={text}
                   onChange={(e) => setText(e.target.value)}
@@ -984,7 +993,28 @@ export default function Home() {
                       </li>
                     ))}
                   </ul>
-
+                  <ReplyResync
+                    result={result}
+                    answers={answers}
+                    originalText={auditedText}
+                    onApplied={async (out) => {
+                      setResult(out.result);
+                      setBrief(out.result.brief);
+                      setAnswers(out.answers);
+                      setAuditedText(out.mergedText);
+                      sfx("ok");
+                      flash(`Re-synced (${out.changes.length} update${out.changes.length === 1 ? "" : "s"})`);
+                      if (activeHistId) {
+                        setHistory(
+                          await updateHistory<Saved>(activeHistId, {
+                            result: out.result,
+                            text: out.mergedText,
+                            answers: out.answers,
+                          })
+                        );
+                     }
+                   }}
+                 />
                   <div>
                     <h3 className={`${label} mb-3`}>Fill the gaps</h3>
                     <ul className="space-y-3">
@@ -1241,6 +1271,17 @@ export default function Home() {
               {/* Handoff tab */}
               {result && brief && tab === 3 && (
                 <div className="rise space-y-5">
+                  <ProposalSignoff
+                    result={result}
+                    brief={brief}
+                    answers={answers}
+                    channel={PRESETS[preset]}
+                    originalText={auditedText}
+                    onCopied={(msg) => {
+                      sfx("tap");
+                      flash(msg);
+                    }}
+                 />
                   <p className="text-sm text-slate-400">
                     Three packs built from the same audit. Answers from Fill the gaps appear in
                     each one.

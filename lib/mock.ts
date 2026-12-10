@@ -15,7 +15,7 @@ interface Rule {
 }
 
 const BUDGET_RE =
-  /(₹|rs\.?|inr|\$|usd|eur|€)\s*\d[\d,]*(\.\d+)?|\b\d[\d,]*(\.\d+)?\s*(k|lakh|lac|rupees|dollars|usd|inr|rs)\b|\bbudget\b[^.!?\n]{0,25}?\b\d[\d,]{2,}\b|\b\d[\d,]{2,}\b[^.!?\n]{0,10}\bbudget\b/i;
+  /(₹|rs\.?|inr|\$|usd|eur|€)\s*\d[\d,]*(\.\d+)?|\b\d[\d,]*(\.\d+)?\s*(k|lakh|lac|rupees|dollars|usd|inr|rs)\b|(\bbudget\b|बजट)[^.!?\n]{0,25}?\b\d[\d,]{2,}\b|\b\d[\d,]{2,}\b[^.!?\n]{0,15}(\bbudget\b|बजट)/i;
 
 const RULES: Rule[] = [
   // ---- Deliverables (what the builder is asked to make) ----
